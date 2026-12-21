@@ -1,0 +1,23 @@
+name: calculator workflow
+on:
+  workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+    calculator:
+        runs-on: ubuntu-latest
+        steps:
+          - name: Print Welcome message
+            run: echo "welcome"
+          - name: checkout repository
+            run: actions/chechout@v4
+          - name: setup python
+            run: actions/setup-python@v5
+          - name: verify python version
+            run: python --version
+          - name: list source files
+            run: ls -la src/
+          - name: execute calculator
+            run: python src/calculator.py
+          - name: complete message
+            run: echo "cal workflow completed"
