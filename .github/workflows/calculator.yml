@@ -10,9 +10,11 @@ jobs:
           - name: Print Welcome message
             run: echo "welcome"
           - name: checkout repository
-            run: actions/checkout@v4
+            uses: actions/checkout@v4
           - name: setup python
-            run: actions/setup-python@v5
+            uses: actions/setup-python@v5
+            with:
+              python-version: "3.12"
           - name: verify python version
             run: python --version
           - name: list source files
