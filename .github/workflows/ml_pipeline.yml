@@ -1,0 +1,66 @@
+name: ML ci/cd pipeline
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PROJECT_NAME: "TelcoGuard"
+  MODEL_NAME: "RandomForest"
+  ACCURACY_THRESHOLD: "0.80"
+jobs:
+  Validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v5
+      - name: setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+      - name: validate data
+        run: python src/validate.py
+
+  Training:
+    needs:  Validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v5
+      - name: setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+      - name: train data
+        run: python src/train.py
+  Testing:
+    needs: Training
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v5
+      - name: setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+      - name: test data
+        run: python src/test_model.py
+  Deployment:
+    needs: Testing
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v5
+      - name: setup python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.12"
+      - name: Model deployment
+        run: python src/deploy.py
+
+
+
+  
+
+        
+            
