@@ -1,0 +1,17 @@
+name: Beginner assignment 1
+on:
+  workflow_dispatch:
+jobs:
+  practice:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print message
+        run: echo "learning git hub actions"
+      - name: print my name
+        run: echo "Sheshankh"
+      - name: current directory
+        run: pwd
+      - name: current user
+        run: whoami
+      - name: python version
+        run: python3 --version
