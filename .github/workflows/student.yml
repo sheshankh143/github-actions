@@ -1,0 +1,25 @@
+name: student workflow
+on: push
+jobs:
+  student:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome Message
+        run: echo "Workflow started"
+      - name: checkout repository
+        uses: actions/checkout@v4
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+            python-version: "3.11"
+      - name: Current directory
+        run: pwd
+      - name: source files
+        run: ls -la src/
+      - name: Display python code
+        run: cat src/student.py
+      - name: Evaluate student
+        run: python src/student.py
+      - name: completion message
+        run: echo "Evaluation completed"
+
