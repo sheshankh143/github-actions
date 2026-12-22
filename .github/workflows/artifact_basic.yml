@@ -1,0 +1,27 @@
+name: Artifact practice
+on:
+  workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+  sender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create file
+        run: echo "hello world" > hello.txt
+      - name: upload file
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-file
+          path: hello.txt
+  receiver:
+    needs: sender
+    runs-on: ubuntu-latest
+    steps:
+      - name: download file
+        uses: actions/download-artifact@v4
+        with:
+            name: my-file
+      - name: read file
+        run: cat hello.txt
+         
