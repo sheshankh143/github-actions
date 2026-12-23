@@ -1,0 +1,32 @@
+name: Artifact directory practice
+on: 
+  push:
+  workflow_dispatch:
+permissions: 
+  contents:
+    read
+jobs:
+    sender: 
+      runs-on: ubuntu-latest
+      steps:
+        - name: create directory
+          run: |
+            mkdir -p reports
+            echo "Accuracy: 87%" > reports/accuracy.txt
+        - name: upload file
+          uses: actions/upload-artifact@v4
+          with:
+            name: model-report
+            path: reports/accuracy.txt
+    receiver:
+        needs: sender
+        runs-on: ubuntu-latest
+        steps:
+          - name: download report
+            uses: actions/download-artifact@v4
+            with:
+                name: model-report
+          - name: read file
+            run: cat reports/accuracy.txt
+
+    
