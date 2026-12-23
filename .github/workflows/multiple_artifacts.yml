@@ -1,0 +1,34 @@
+name: Multiple Artifact
+on:
+  push:
+  workflow_dispatch:
+permissions:
+    contents: read
+jobs:
+  sender:
+    runs-on: ubuntu-latest
+    steps:
+      - name: file
+        run: mkdir reports/
+      - name: upload files
+        run: |
+          echo "Acuuracy: 0.87" > reports/accuracy
+          echo "Precision: 0.85" > reports/precision.txt
+          echo "recall: 0.82" > reports/recall.txt
+          echo "f1 score: 0.83" > reports/f1_score.txt
+      - name: upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: model metrices
+          path: reports/
+  receiver:
+    needs: sender
+    runs-on: ubuntu-latest
+    steps: 
+      - name: download files
+        uses: actions/download-artifact@v4
+        with:
+          name: model metrices
+          path: results/
+      - name: read file
+        run: cat results/*.txt
