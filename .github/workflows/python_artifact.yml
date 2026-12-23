@@ -1,0 +1,46 @@
+name: python artifact pipeline
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout reposistory
+        uses: actions/checkout@v4
+      - name: setup pthon
+        uses: actions/setup-python@v5
+        with:
+            python-version: "3.12"
+      - name: Generate report
+        run: python src/generate.py
+      - name: Display report
+        run: cat results.txt
+      - name: result
+        uses: actions/upload-artifact@v4
+        with:
+            name: upload file
+            path: result.txt
+  Evaluate:
+    needs: generate
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+      - name: setup python
+        uses: actions/setup-python@v5
+        with: 
+            python-version: "3.12"
+      - name: download files
+        uses: actions/download-artifact@v4
+        with:
+            name: upload file
+            path: results/
+      - name: download files
+        run: ls -la results/
+      - name: Read file
+        run: python src/read_result.py
+
+
