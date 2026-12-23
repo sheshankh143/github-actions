@@ -12,7 +12,7 @@ jobs:
         run: mkdir reports/
       - name: upload files
         run: |
-          echo "Acuuracy: 0.87" > reports/accuracy
+          echo "Acuuracy: 0.87" > reports/accuracy.txt
           echo "Precision: 0.85" > reports/precision.txt
           echo "recall: 0.82" > reports/recall.txt
           echo "f1 score: 0.83" > reports/f1_score.txt
